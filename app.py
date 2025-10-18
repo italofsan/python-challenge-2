@@ -30,9 +30,21 @@ def create_meal():
     
     return jsonify({"message": "Não foi possível cadastrar refeição!"}), 400
 
-# @app.route('/meals/<int:id_meal>', methods=['GET'])
-# def get_meal():
-#     pass
+@app.route('/meals/<int:id_meal>', methods=['GET'])
+def get_meal(id_meal):
+    meal = Meal.query.get(id_meal)
+
+    if meal:
+        return {
+            "id": meal.id,
+            "name": meal.name,
+            "description": meal.description,
+            "created_at": meal.created_at,
+            "is_within_diet": meal.is_within_diet
+        }
+    
+    return jsonify({"message": "Refeição não encontrada"}), 404
+    
 
 # @app.route('/meals/<int:id_meal>', methods=['PUT'])
 # def update_meal():
