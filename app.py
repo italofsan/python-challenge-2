@@ -66,12 +66,19 @@ def update_meal(id_meal):
         db.session.commit()
         return jsonify({"message": "Refeição atualizada com sucesso!"})
 
-
     return jsonify({"message": "Refeição não encontrada"}), 404
 
-# @app.route('/meals<int:id_meal>', methods=['DELETE'])
-# def delete_meal(id_meal):
-#     pass
+@app.route('/meals/<int:id_meal>', methods=['DELETE'])
+def delete_meal(id_meal):
+    meal = Meal.query.get(id_meal)
+
+    if meal:
+        db.session.delete(meal)
+
+        db.session.commit()
+        return jsonify({"message": "Refeição deletada com sucesso!"})
+
+    return jsonify({"message": "Refeição não encontrada"}), 404
 
 @app.route('/meals', methods=['GET'])
 def get_all_meals():
@@ -93,4 +100,4 @@ def get_all_meals():
     return result
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=False)
