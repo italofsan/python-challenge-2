@@ -45,9 +45,29 @@ def get_meal(id_meal):
     
     return jsonify({"message": "Refeição não encontrada"}), 404
     
-# @app.route('/meals/<int:id_meal>', methods=['PUT'])
-# def update_meal(id_meal):
-#     pass
+@app.route('/meals/<int:id_meal>', methods=['PUT'])
+def update_meal(id_meal):
+    data = request.json
+    meal = Meal.query.get(id_meal)
+
+    new_name = data.get('name')
+    new_description = data.get('description')
+    is_within_diet = data.get('is_within_diet')
+
+    if meal and new_name and new_description and isinstance(is_within_diet, bool):
+        current_datetime = datetime.now()
+        datetime_formatted = current_datetime.strftime("%d/%m/%Y %H:%M:%S")
+
+        meal.name = new_name
+        meal.description = new_description
+        meal.datetime = datetime_formatted
+        meal.is_within_diet = is_within_diet
+
+        db.session.commit()
+        return jsonify({"message": "Refeição atualizada com sucesso!"})
+
+
+    return jsonify({"message": "Refeição não encontrada"}), 404
 
 # @app.route('/meals<int:id_meal>', methods=['DELETE'])
 # def delete_meal(id_meal):
