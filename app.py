@@ -1,0 +1,50 @@
+from flask import Flask, request, jsonify
+from datetime import datetime
+
+from models.meal import Meal
+from database import db
+
+app = Flask(__name__)
+app.config["SECRET_KEY"] = 'my_secret_key'
+app.config["SQLALCHEMY_DATABASE_URI"] = 'sqlite:///database.db'
+
+db.init_app(app)
+
+with app.app_context():
+    db.create_all()
+
+@app.route('/meals', methods=['POST'])
+def create_meal():
+    data = request.json
+    name = data.get('name')
+    description = data.get('description')
+
+    if name and description:
+        current_date = datetime.now()
+        created_at = current_date.strftime("%d/%m/%Y %H:%M:%S")
+
+        meal = Meal(name=name, description=description, created_at=created_at, is_within_diet=False)
+        db.session.add(meal)
+        db.session.commit()
+        return jsonify({"message": "Refeição cadastrada com sucesso!"})
+    
+    return jsonify({"message": "Não foi possível cadastrar refeição!"}), 400
+
+# @app.route('/meals/<int:id_meal>', methods=['GET'])
+# def get_meal():
+#     pass
+
+# @app.route('/meals/<int:id_meal>', methods=['PUT'])
+# def update_meal():
+#     pass
+
+# @app.route('/meals<int:id_meal>', methods=['DELETE'])
+# def delete_meal():
+#     pass
+
+# @app.route('/meals', methods=['GET'])
+# def get_all_meals():
+#     pass
+
+if __name__ == '__main__':
+    app.run(debug=True)
