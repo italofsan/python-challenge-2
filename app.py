@@ -73,9 +73,24 @@ def update_meal(id_meal):
 # def delete_meal(id_meal):
 #     pass
 
-# @app.route('/meals', methods=['GET'])
-# def get_all_meals():
-#     pass
+@app.route('/meals', methods=['GET'])
+def get_all_meals():
+    meals = Meal.query.all()
+
+    if len(meals) == 0:
+        return jsonify({"message": "Você ainda não possui refeições cadastradas!"}), 400
+
+    result = []
+    for meal in meals:
+        result.append({
+            "id": meal.id,
+            "name": meal.name,
+            "description": meal.description,
+            "datetime": meal.datetime,
+            "is_within_diet": meal.is_within_diet
+        })
+    
+    return result
 
 if __name__ == '__main__':
     app.run(debug=True)
