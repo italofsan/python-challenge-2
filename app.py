@@ -20,10 +20,10 @@ def create_meal():
     description = data.get('description')
 
     if name and description:
-        current_date = datetime.now()
-        created_at = current_date.strftime("%d/%m/%Y %H:%M:%S")
+        current_datetime = datetime.now()
+        datetime_formatted = current_datetime.strftime("%d/%m/%Y %H:%M:%S")
 
-        meal = Meal(name=name, description=description, created_at=created_at, is_within_diet=False)
+        meal = Meal(name=name, description=description, datetime=datetime_formatted, is_within_diet=False)
         db.session.add(meal)
         db.session.commit()
         return jsonify({"message": "Refeição cadastrada com sucesso!"})
@@ -39,19 +39,18 @@ def get_meal(id_meal):
             "id": meal.id,
             "name": meal.name,
             "description": meal.description,
-            "created_at": meal.created_at,
+            "datetime": meal.datetime,
             "is_within_diet": meal.is_within_diet
         }
     
     return jsonify({"message": "Refeição não encontrada"}), 404
     
-
 # @app.route('/meals/<int:id_meal>', methods=['PUT'])
-# def update_meal():
+# def update_meal(id_meal):
 #     pass
 
 # @app.route('/meals<int:id_meal>', methods=['DELETE'])
-# def delete_meal():
+# def delete_meal(id_meal):
 #     pass
 
 # @app.route('/meals', methods=['GET'])
